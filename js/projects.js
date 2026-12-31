@@ -11,9 +11,13 @@ function githubIcon() {
 
 const previews = typeof projectScenes !== "undefined" ? projectScenes : null;
 
+// Three projects lead the page; the full list starts with the others.
+const featuredProjects = { siteguard: "Safety", openrad: "Medical AI", sentinel2: "Open data" };
+
 function renderProjects() {
   const grid = document.querySelector("#project-grid");
-  if (!grid) return;
+  const lead = document.querySelector("#featured-grid");
+  if (!grid || !lead) return;
 
   const count = document.querySelector("[data-project-count]");
   if (count) {
@@ -21,13 +25,12 @@ function renderProjects() {
     count.textContent = String(projects.length);
   }
 
-  previews?.unmount(grid);
-  grid.innerHTML = projects
-    .map((project, index) => {
+  const card = (project, position, isLead, isWide) => {
+      const index = projects.indexOf(project);
       const repo = project.links.find(([, url]) => url.includes("github.com"));
       return `
-        <article class="card project-card${project.featured ? " is-featured" : ""}" data-reveal
-          style="--reveal-delay:${(index % 3) * 0.06}s" data-project="${project.id}">
+        <article class="card project-card${isWide ? " is-featured" : ""}" data-reveal
+          style="--reveal-delay:${(position % 3) * (isLead ? 0.14 : 0.06)}s" data-project="${project.id}">
           <div class="project-art">
             ${projectFigures[project.id].svg}
             <span class="fig-caption"><b>Fig. ${index + 1}</b> · <span class="figure-subject">${projectFigures[project.id].note}</span></span>
@@ -35,7 +38,7 @@ function renderProjects() {
           <div class="project-body">
             <div class="project-meta">
               ${statusBadge(project.status)}
-              <span class="label">${project.context.split(" · ").pop()}</span>
+              <span class="label${isLead ? " project-strength" : ""}">${isLead ? featuredProjects[project.id] : project.context.split(" · ").pop()}</span>
             </div>
             <h3>${project.title}</h3>
             <p>${project.summary}</p>
@@ -50,14 +53,22 @@ function renderProjects() {
             </div>
           </div>
         </article>`;
-    })
-    .join("");
+  };
 
-  grid.querySelectorAll("[data-project]").forEach(card => {
-    previews?.mount(card.querySelector(".project-art"), card.dataset.project);
+  const first = projects.filter((project) => featuredProjects[project.id]);
+  const rest = projects.filter((project) => !featuredProjects[project.id]);
+  const all = [...rest, ...first];
+  const wideFrom = all.length % 3 === 2 ? all.length - 2 : all.length;
+  lead.innerHTML = first.map((project, i) => card(project, i, true, false)).join("");
+  grid.innerHTML = all.map((project, i) => card(project, i, false, i >= wideFrom)).join("");
+
+  [lead, grid].forEach((list) => {
+    list.querySelectorAll("[data-project]").forEach((item) => {
+      previews?.mount(item.querySelector(".project-art"), item.dataset.project);
+    });
+    observeRevealElements(list.querySelectorAll("[data-reveal]"));
   });
-  observeRevealElements(grid.querySelectorAll("[data-reveal]"));
-  setupShowMore(document.querySelector("#projects-more"), Array.from(grid.children).slice(5), `Show all ${projects.length} projects`);
+  setupShowMore(document.querySelector("#projects-more"), Array.from(grid.children).slice(3), `Show all ${projects.length} projects`);
 }
 
 function renderCaseStudy(project) {
@@ -150,7 +161,7 @@ function setupProjectModal() {
     if (index >= 0) show(index);
   }
 
-  grid.addEventListener("click", (event) => {
+  [grid, document.querySelector("#featured-grid")].forEach((list) => list?.addEventListener("click", (event) => {
     if (event.target.closest(".icon-button") || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const card = event.target.closest("[data-project]");
     if (!card) return;
@@ -159,7 +170,7 @@ function setupProjectModal() {
       projects.findIndex((project) => project.id === card.dataset.project),
       card.querySelector("[data-project-open]")
     );
-  });
+  }));
 
   prev.addEventListener("click", () => show(currentIndex - 1));
   next.addEventListener("click", () => show(currentIndex + 1));

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Only the home page has enough named sections for the full rail.
   const GAP = 28;
-  const names = { milestones: "Milestones" };
+  const names = { glance: "At a glance", featured: "Featured", milestones: "Milestones" };
   document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => (names[link.hash.slice(1)] = link.textContent.trim()));
   const sections = Array.from(main.querySelectorAll("section[id]")).filter((section) => names[section.id]);
   let rail = null;

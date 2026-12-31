@@ -334,108 +334,7 @@ var projects = [
     links: [],
   },
   {
-    id: "island-game",
-    status: {"text":"Playable build","kind":"done"},
-    context: "Game development · Dec 2026",
-    title: "The Fifth Flame",
-    summary: "An open-world island adventure built in Godot. Players explore a harbour town, fight enemies and unlock a glider by lighting a beacon.",
-    metric: {"value":"3D","label":"island world built with Terrain3D"},
-    tags: ["Godot 4.8","GDScript","Terrain3D","Windows"],
-    metrics: [
-      [
-        "4",
-        "quality presets"
-      ],
-      [
-        "2",
-        "Windows launch modes"
-      ]
-    ],
-    facts: [
-      [
-        "Format",
-        "Single-player, third-person island adventure"
-      ],
-      [
-        "Engine",
-        "Godot 4.8 and Terrain3D 1.1"
-      ],
-      [
-        "Platform",
-        "Windows desktop"
-      ]
-    ],
-    problem: "I wanted players to find their way across the island through landmarks, character interactions and quests, while keeping progress between play sessions.",
-    approach: [
-      "Connected the shipwreck, harbour, farm and beacon through a sequence of encounters and objectives.",
-      "Built melee combat, gliding, campfire checkpoints and saved quest progress.",
-      "Packaged the game with normal and safe launch modes and adjustable graphics quality."
-    ],
-    results: [
-      "The first chapter is playable in a portable Windows build. Players can start a separate chapter save without disturbing their regular progress."
-    ],
-    links: [],
-  },
-  {
-    id: "proxypile",
-    featured: true,
-    status: {"text":"Study complete","kind":"done"},
-    context: "VR user study · 2026",
-    title: "ProxyPile",
-    summary: "In a VR kitchen, we tested whether keeping virtual copies of ingredients helps people cook faster or gets in their way.",
-    metric: {"value":"15","label":"participants in the pilot study"},
-    tags: ["Godot","OpenXR","Meta Quest","User studies"],
-    metrics: [
-      [
-        "15",
-        "participants"
-      ],
-      [
-        "60",
-        "dishes"
-      ],
-      [
-        "690",
-        "cooking steps"
-      ]
-    ],
-    facts: [
-      [
-        "Setting",
-        "Immersive interaction study at Université de Bordeaux"
-      ],
-      [
-        "Task",
-        "Prepare a sequence of dishes in a virtual kitchen."
-      ],
-      [
-        "Conditions",
-        "Copies that disappear after use versus copies that remain available."
-      ]
-    ],
-    problem: "Keeping a copy within reach can spare a trip across the room. When many copies remain, the workspace gets crowded.",
-    approach: [
-      "Built a VR kitchen in Godot and compared temporary and permanent copies.",
-      "Measured step times, repeat interactions and grabs unrelated to the next ingredient."
-    ],
-    results: [
-      "In this pilot, permanent copies took 28% more time per step. We counted 169 extra grabs with permanent copies and 26 with temporary copies.",
-      "Preferences were mixed. Seven participants preferred permanent copies, five preferred temporary copies and three had no preference."
-    ],
-    links: [
-      [
-        "Repository",
-        "https://github.com/muqsitamir/proxypile"
-      ],
-      [
-        "Study report (PDF)",
-        "https://github.com/muqsitamir/proxypile/blob/main/docs/ProxyPile_user_study.pdf"
-      ]
-    ],
-  },
-  {
     id: "sentinel2",
-    featured: true,
     status: {"text":"Dataset published","kind":"done"},
     context: "Remote sensing · Dec 2026",
     title: "Sentinel-2 Disaster Change 2026",
@@ -504,39 +403,160 @@ var projects = [
     ],
   },
   {
-    id: "bert-clip",
-    status: { text: "Text study", kind: "done" },
-    context: "TRDP · Université de Bordeaux & UAM · 2026",
-    title: "BERT vs CLIP with Whole-Word Partition SHAP",
-    summary:
-      "Do a fine-tuned BERT and a zero-shot CLIP text encoder rely on the same words? A reproducible SHAP comparison on 500 balanced SST-2 sentences.",
-    metric: { value: "0.936", label: "BERT macro-F1, vs 0.702 for zero-shot CLIP" },
-    tags: ["Python", "PyTorch", "BERT", "CLIP", "SHAP", "Bootstrap CI"],
+    id: "island-game",
+    status: {"text":"Playable build","kind":"done"},
+    context: "Game development · Dec 2026",
+    title: "The Fifth Flame",
+    summary: "An open-world island adventure built in Godot. Players explore a harbour town, fight enemies and unlock a glider by lighting a beacon.",
+    metric: {"value":"3D","label":"island world built with Terrain3D"},
+    tags: ["Godot 4.8","GDScript","Terrain3D","Windows"],
     metrics: [
-      ["0.936", "BERT macro-F1"],
-      ["0.702", "CLIP macro-F1"],
-      ["1,000", "explanation records"],
-      ["100%", "additivity checks passed"],
+      [
+        "4",
+        "quality presets"
+      ],
+      [
+        "2",
+        "Windows launch modes"
+      ]
     ],
     facts: [
-      ["Context", "Tutored Research and Development Project (TRDP), Erasmus Mundus IPCVAI"],
-      ["Supervisors", "Prof. Jenny Benois-Pineau (Université de Bordeaux) and Prof. Marcos Escudero-Viñolo (UAM)"],
-      ["Data", "500 balanced sentences from SST-2"],
-      ["Stack", "Python, PyTorch, BERT, CLIP, SHAP"],
+      [
+        "Format",
+        "Single-player, third-person island adventure"
+      ],
+      [
+        "Engine",
+        "Godot 4.8 and Terrain3D 1.1"
+      ],
+      [
+        "Platform",
+        "Windows desktop"
+      ]
     ],
-    problem:
-      "Attention maps are often read as explanations, but it is not clear that they show what a transformer actually relies on. The project asks whether attention-based explanations such as RFEM (Ayyar et al., 2025) stay faithful beyond Vision Transformers, and how they compare with perturbation-based Partition SHAP on the same inputs.",
+    problem: "I wanted players to find their way across the island through landmarks, character interactions and quests, while keeping progress between play sessions.",
     approach: [
-      "Evaluated a fine-tuned BERT classifier and a frozen zero-shot CLIP text encoder on the same 500 balanced SST-2 sentences.",
-      "Generated whole-word Partition SHAP explanations for NEG, POS, and decision-margin outputs: 1,000 explanation records.",
-      "Checked the explanations with additivity, deletion-based faithfulness, rationale proxies, cross-model agreement, bootstrap confidence intervals, and runtime.",
+      "Connected the shipwreck, harbour, farm and beacon through a sequence of encounters and objectives.",
+      "Built melee combat, gliding, campfire checkpoints and saved quest progress.",
+      "Packaged the game with normal and safe launch modes and adjustable graphics quality."
     ],
     results: [
-      "BERT reached 0.936 macro-F1 versus 0.702 for zero-shot CLIP.",
-      "Both models passed every additivity check.",
-      "The follow-up study compares SHAP and RFEM on text and image inputs using the same evaluation protocol.",
+      "The first chapter is playable in a portable Windows build. Players can start a separate chapter save without disturbing their regular progress."
     ],
     links: [],
+  },
+  {
+    id: "reconstruction",
+    status: { text: "Code available", kind: "done" },
+    context: "3DVMMC Lab · UAM Madrid · 2026",
+    title: "Calibrated Multi-View 3D Reconstruction",
+    summary: "A MATLAB pipeline from camera calibration to bundle adjustment for sparse multi-view 3D reconstruction.",
+    metric: { value: "4.47 px", label: "reprojection error over 672 tracks" },
+    tags: ["MATLAB", "RANSAC", "Bundle adjustment", "Epipolar geometry"],
+    metrics: [
+      ["4.47 px", "reprojection error"],
+      ["672", "multi-view tracks"],
+    ],
+    facts: [
+      ["Course", "Vision for Multiple or Moving Cameras (3DVMMC), UAM Madrid"],
+      ["Stack", "MATLAB"],
+    ],
+    problem:
+      "Recover sparse 3D structure and camera poses from several calibrated views of the same scene.",
+    approach: [
+      "Camera calibration, then SIFT, SURF, and ORB feature matching with RANSAC verification.",
+      "Fundamental-matrix estimation, epipolar geometry, and pose estimation.",
+      "Sparse reconstruction refined with bundle adjustment.",
+    ],
+    results: ["The final reconstruction retained 672 tracks with 4.47 px reprojection error."],
+    links: [["Repository", "https://github.com/GourabRoy551/Calibrated-Multi-View-3D-Reconstruction"]],
+  },
+  {
+    id: "banglacaption",
+    status: { text: "Completed", kind: "done" },
+    context: "Multimodal retrieval · 2026",
+    title: "BanglaCaption40K: Bengali Image-Text Retrieval",
+    summary:
+      "A Bengali image-text benchmark of 43,868 images and 217,526 captions, with parameter-efficient CLIP fine-tuning.",
+    metric: { value: "17.64", label: "image-to-text R@1, up from 6.17" },
+    tags: ["CLIP", "PyTorch", "Image-text retrieval", "Parameter-efficient tuning"],
+    metrics: [
+      ["43,868", "images"],
+      ["217,526", "Bengali captions"],
+      ["6.17 → 17.64", "image-to-text R@1"],
+      ["1.59 → 11.26", "text-to-image R@1"],
+    ],
+    facts: [
+      ["Task", "Image-text retrieval in Bengali"],
+      ["Model", "CLIP with lightweight fine-tuning (0.33% of the parameters)"],
+      ["Analysis", "Token ablation, patch perturbation, and error analysis"],
+      ["Stack", "Python, PyTorch, CLIP"],
+    ],
+    problem:
+      "Vision-language retrieval is far less studied for Bengali than for English. BanglaCaption40K provides a benchmark to measure it and a baseline to improve on.",
+    approach: [
+      "Built a benchmark of 43,868 images with 217,526 Bengali captions.",
+      "Fine-tuned CLIP lightly, updating 0.33% of its parameters.",
+      "Analysed model behaviour with token ablation, patch perturbation, and error analysis.",
+    ],
+    results: ["Image-to-text R@1 rose from 6.17 to 17.64.", "Text-to-image R@1 rose from 1.59 to 11.26."],
+    links: [["Benchmark repository", "https://github.com/GourabRoy551/banglacaption40k-xai-retrieval-benchmark"]],
+  },
+  {
+    id: "proxypile",
+    status: {"text":"Study complete","kind":"done"},
+    context: "VR user study · 2026",
+    title: "ProxyPile",
+    summary: "In a VR kitchen, we tested whether keeping virtual copies of ingredients helps people cook faster or gets in their way.",
+    metric: {"value":"15","label":"participants in the pilot study"},
+    tags: ["Godot","OpenXR","Meta Quest","User studies"],
+    metrics: [
+      [
+        "15",
+        "participants"
+      ],
+      [
+        "60",
+        "dishes"
+      ],
+      [
+        "690",
+        "cooking steps"
+      ]
+    ],
+    facts: [
+      [
+        "Setting",
+        "Immersive interaction study at Université de Bordeaux"
+      ],
+      [
+        "Task",
+        "Prepare a sequence of dishes in a virtual kitchen."
+      ],
+      [
+        "Conditions",
+        "Copies that disappear after use versus copies that remain available."
+      ]
+    ],
+    problem: "Keeping a copy within reach can spare a trip across the room. When many copies remain, the workspace gets crowded.",
+    approach: [
+      "Built a VR kitchen in Godot and compared temporary and permanent copies.",
+      "Measured step times, repeat interactions and grabs unrelated to the next ingredient."
+    ],
+    results: [
+      "In this pilot, permanent copies took 28% more time per step. We counted 169 extra grabs with permanent copies and 26 with temporary copies.",
+      "Preferences were mixed. Seven participants preferred permanent copies, five preferred temporary copies and three had no preference."
+    ],
+    links: [
+      [
+        "Repository",
+        "https://github.com/muqsitamir/proxypile"
+      ],
+      [
+        "Study report (PDF)",
+        "https://github.com/muqsitamir/proxypile/blob/main/docs/ProxyPile_user_study.pdf"
+      ]
+    ],
   },
   {
     id: "wiener-hunt",
@@ -595,63 +615,6 @@ var projects = [
     ],
   },
   {
-    id: "banglacaption",
-    status: { text: "Completed", kind: "done" },
-    context: "Multimodal retrieval · 2026",
-    title: "BanglaCaption40K: Bengali Image-Text Retrieval",
-    summary:
-      "A Bengali image-text benchmark of 43,868 images and 217,526 captions, with parameter-efficient CLIP fine-tuning.",
-    metric: { value: "17.64", label: "image-to-text R@1, up from 6.17" },
-    tags: ["CLIP", "PyTorch", "Image-text retrieval", "Parameter-efficient tuning"],
-    metrics: [
-      ["43,868", "images"],
-      ["217,526", "Bengali captions"],
-      ["6.17 → 17.64", "image-to-text R@1"],
-      ["1.59 → 11.26", "text-to-image R@1"],
-    ],
-    facts: [
-      ["Task", "Image-text retrieval in Bengali"],
-      ["Model", "CLIP with lightweight fine-tuning (0.33% of the parameters)"],
-      ["Analysis", "Token ablation, patch perturbation, and error analysis"],
-      ["Stack", "Python, PyTorch, CLIP"],
-    ],
-    problem:
-      "Vision-language retrieval is far less studied for Bengali than for English. BanglaCaption40K provides a benchmark to measure it and a baseline to improve on.",
-    approach: [
-      "Built a benchmark of 43,868 images with 217,526 Bengali captions.",
-      "Fine-tuned CLIP lightly, updating 0.33% of its parameters.",
-      "Analysed model behaviour with token ablation, patch perturbation, and error analysis.",
-    ],
-    results: ["Image-to-text R@1 rose from 6.17 to 17.64.", "Text-to-image R@1 rose from 1.59 to 11.26."],
-    links: [["Benchmark repository", "https://github.com/GourabRoy551/banglacaption40k-xai-retrieval-benchmark"]],
-  },
-  {
-    id: "reconstruction",
-    status: { text: "Code available", kind: "done" },
-    context: "3DVMMC Lab · UAM Madrid · 2026",
-    title: "Calibrated Multi-View 3D Reconstruction",
-    summary: "A MATLAB pipeline from camera calibration to bundle adjustment for sparse multi-view 3D reconstruction.",
-    metric: { value: "4.47 px", label: "reprojection error over 672 tracks" },
-    tags: ["MATLAB", "RANSAC", "Bundle adjustment", "Epipolar geometry"],
-    metrics: [
-      ["4.47 px", "reprojection error"],
-      ["672", "multi-view tracks"],
-    ],
-    facts: [
-      ["Course", "Vision for Multiple or Moving Cameras (3DVMMC), UAM Madrid"],
-      ["Stack", "MATLAB"],
-    ],
-    problem:
-      "Recover sparse 3D structure and camera poses from several calibrated views of the same scene.",
-    approach: [
-      "Camera calibration, then SIFT, SURF, and ORB feature matching with RANSAC verification.",
-      "Fundamental-matrix estimation, epipolar geometry, and pose estimation.",
-      "Sparse reconstruction refined with bundle adjustment.",
-    ],
-    results: ["The final reconstruction retained 672 tracks with 4.47 px reprojection error."],
-    links: [["Repository", "https://github.com/GourabRoy551/Calibrated-Multi-View-3D-Reconstruction"]],
-  },
-  {
     id: "ppg-hrv",
     status: { text: "Code available", kind: "done" },
     context: "BMSP · PPKE Budapest · Dec 2025",
@@ -696,5 +659,40 @@ var projects = [
     ],
     results: ["Eight self-contained notebooks, each from raw data to written conclusions."],
     links: [["Repository", "https://github.com/GourabRoy551/DataVisualization"]],
+  },
+  {
+    id: "bert-clip",
+    status: { text: "Text study", kind: "done" },
+    context: "TRDP · Université de Bordeaux & UAM · 2026",
+    title: "BERT vs CLIP with Whole-Word Partition SHAP",
+    summary:
+      "Do a fine-tuned BERT and a zero-shot CLIP text encoder rely on the same words? A reproducible SHAP comparison on 500 balanced SST-2 sentences.",
+    metric: { value: "0.936", label: "BERT macro-F1, vs 0.702 for zero-shot CLIP" },
+    tags: ["Python", "PyTorch", "BERT", "CLIP", "SHAP", "Bootstrap CI"],
+    metrics: [
+      ["0.936", "BERT macro-F1"],
+      ["0.702", "CLIP macro-F1"],
+      ["1,000", "explanation records"],
+      ["100%", "additivity checks passed"],
+    ],
+    facts: [
+      ["Context", "Tutored Research and Development Project (TRDP), Erasmus Mundus IPCVAI"],
+      ["Supervisors", "Prof. Jenny Benois-Pineau (Université de Bordeaux) and Prof. Marcos Escudero-Viñolo (UAM)"],
+      ["Data", "500 balanced sentences from SST-2"],
+      ["Stack", "Python, PyTorch, BERT, CLIP, SHAP"],
+    ],
+    problem:
+      "Attention maps are often read as explanations, but it is not clear that they show what a transformer actually relies on. The project asks whether attention-based explanations such as RFEM (Ayyar et al., 2025) stay faithful beyond Vision Transformers, and how they compare with perturbation-based Partition SHAP on the same inputs.",
+    approach: [
+      "Evaluated a fine-tuned BERT classifier and a frozen zero-shot CLIP text encoder on the same 500 balanced SST-2 sentences.",
+      "Generated whole-word Partition SHAP explanations for NEG, POS, and decision-margin outputs: 1,000 explanation records.",
+      "Checked the explanations with additivity, deletion-based faithfulness, rationale proxies, cross-model agreement, bootstrap confidence intervals, and runtime.",
+    ],
+    results: [
+      "BERT reached 0.936 macro-F1 versus 0.702 for zero-shot CLIP.",
+      "Both models passed every additivity check.",
+      "The follow-up study compares SHAP and RFEM on text and image inputs using the same evaluation protocol.",
+    ],
+    links: [],
   },
 ];

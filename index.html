@@ -52,14 +52,14 @@
     </script>
     <script src="js/analytics.js" defer></script>
     <script src="js/publications-data.js?v=20261231c" defer></script>
-    <script src="js/projects-data.js?v=20261231c" defer></script>
+    <script src="js/projects-data.js?v=20261231d" defer></script>
     <script src="js/state.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/ui.js?v=20261231c" defer></script>
     <script src="js/publication-scenes.js?v=pub1" defer></script>
     <script src="js/project-scenes.js?v=pub1" defer></script>
-    <script src="js/publications.js?v=20261231c" defer></script>
-    <script src="js/projects.js?v=20261231c" defer></script>
+    <script src="js/publications.js?v=20261231d" defer></script>
+    <script src="js/projects.js?v=20261231d" defer></script>
     <script src="js/neural-canvas.js" defer></script>
     <script src="js/life.js?v=1" defer></script>
     <script src="js/main.js?v=pub1" defer></script>
@@ -87,7 +87,9 @@
       }
     </script>
     <link rel="stylesheet" href="css/10-scroll-rail.css?v=1" />
-    <script src="js/scroll-rail.js?v=1" defer></script>
+    <link rel="stylesheet" href="css/11-overview.css?v=1" />
+    <script src="js/overview.js?v=1" defer></script>
+    <script src="js/scroll-rail.js?v=2" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -169,7 +171,7 @@
                 I’m looking for a PhD in Europe, Australia, Canada or the US after my master’s.
               </p>
               <div class="hero-actions" data-reveal style="--reveal-delay: 0.2s">
-                <a class="btn btn-primary" href="#projects">
+                <a class="btn btn-primary" href="#glance">
                   Explore my work
                   <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
                 </a>
@@ -195,12 +197,63 @@
             </figure>
           </div>
 
-          <div class="stats" data-reveal>
-            <div class="stat"><span class="stat-value" data-count="12">12</span><span class="stat-label">Peer-reviewed works</span></div>
-            <div class="stat"><span class="stat-value" data-count="2">2</span><span class="stat-label">Years as research assistant</span></div>
-            <div class="stat"><span class="stat-value" data-count="3">3</span><span class="stat-label">European study locations</span></div>
-            <div class="stat"><span class="stat-value" data-count="11" data-project-count>11</span><span class="stat-label">Selected projects</span></div>
+        </div>
+      </section>
+
+      <!-- ═══ At a glance ═══ -->
+      <section class="section" id="glance" aria-labelledby="glance-title">
+        <div class="container">
+          <div class="sec-head" data-reveal>
+            <div>
+              <p class="sec-kicker">Overview</p>
+              <h2 class="sec-title" id="glance-title">Me at a <em>glance</em></h2>
+            </div>
+            <p class="sec-lead">Where I come from, what I work on and where I’m going. Choose a topic to follow its path to my papers and projects.</p>
           </div>
+
+          <div class="net" data-net>
+            <svg class="net-lines" aria-hidden="true"></svg>
+            <div class="net-col">
+              <span class="label">Background</span>
+              <div class="net-node" data-node="degree"><b>B.Sc. in CSE</b>Sylhet Engineering College</div>
+              <div class="net-node" data-node="work"><b>Research &amp; teaching</b>Two years as a research assistant, plus lecturing</div>
+              <div class="net-node" data-node="master"><b>Erasmus Mundus</b>Master’s in Budapest, Madrid and Bordeaux</div>
+            </div>
+            <div class="net-col" role="group" aria-label="Topics">
+              <span class="label">What I work on</span>
+              <button type="button" class="net-node net-topic" data-topic="medical">Medical AI</button>
+              <button type="button" class="net-node net-topic" data-topic="xai">Explainable AI</button>
+              <button type="button" class="net-node net-topic" data-topic="safety">Safety &amp; inspection</button>
+              <button type="button" class="net-node net-topic" data-topic="language">Language &amp; OCR</button>
+              <button type="button" class="net-node net-topic" data-topic="agriculture">Agriculture</button>
+              <button type="button" class="net-node net-topic" data-topic="spatial">3D, satellite &amp; VR</button>
+            </div>
+            <div class="net-col">
+              <span class="label">What I’ve made</span>
+              <div class="net-work"><b data-count="12">12</b><span>papers</span><div class="net-dots" data-dots="papers" aria-hidden="true"></div></div>
+              <div class="net-work"><b data-count="11" data-project-count>11</b><span>projects</span><div class="net-dots" data-dots="projects" aria-hidden="true"></div></div>
+            </div>
+            <div class="net-col">
+              <span class="label">What’s next</span>
+              <a class="net-node" data-node="pascal" href="#institut-pascal"><b>Institut Pascal</b>3D liver vessel reconstruction, from February 2027</a>
+              <a class="net-node" data-node="phd" href="#contact"><b>PhD position</b>After September 2027</a>
+            </div>
+          </div>
+          <div class="card net-detail" data-net-detail aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ═══ Featured work ═══ -->
+      <section class="section section-alt" id="featured" aria-labelledby="featured-title">
+        <div class="container">
+          <div class="sec-head" data-reveal>
+            <div>
+              <p class="sec-kicker">Featured</p>
+              <h2 class="sec-title" id="featured-title">Start <em>here</em></h2>
+            </div>
+            <p class="sec-lead">Three projects that show what I do: a system for safer building sites, a medical imaging tool and a public dataset.</p>
+          </div>
+          <div class="project-grid featured-grid" id="featured-grid"></div>
         </div>
       </section>
 
@@ -234,17 +287,6 @@
                 only looking for strong results, but asking how carefully the problem is framed, how honestly
                 the model is evaluated, and whether the method can be trusted outside a clean benchmark.
               </p>
-              <div class="interests">
-                <span class="label">Research interests</span>
-                <ul>
-                  <li>Explainable AI</li>
-                  <li>Medical image analysis</li>
-                  <li>Vision-language models</li>
-                  <li>Object detection</li>
-                  <li>3D vision</li>
-                  <li>Document AI</li>
-                </ul>
-              </div>
             </div>
 
             <div class="about-side">
@@ -254,7 +296,6 @@
                   <li><span class="label">Studying</span><span>Semester 3 of IPCVAI at Université de Bordeaux, focusing on computer vision, explainable AI and image reconstruction.</span></li>
                   <li><span class="label">Research</span><span>Comparing Partition SHAP and RFEM on text and images in <a class="link" href="#research">TRDP II</a>.</span></li>
                   <li><span class="label">Building</span><span>Worker tracking and safety equipment checks for <a class="link" href="#project-siteguard">SiteGuard AI</a>.</span></li>
-                  <li><span class="label">Next</span><span>Research internship at <a class="link" href="#institut-pascal">Institut Pascal</a> from 1 February 2027.</span></li>
                 </ul>
               </div>
               <div class="card news" data-reveal style="--reveal-delay: 0.08s">
@@ -267,6 +308,7 @@
                   <li><time datetime="2026-06">Jun 2026</time><span>Attended <a class="link" href="Blog/ipcv-days-france-2026.html">the first IPCVAI Days</a> in Bordeaux and completed the Madrid semester at UAM.</span></li>
                   <li><time datetime="2026">2026</time><span>Three papers at IEEE QPAIN 2026 (PlantXNet, MaizeXNet, PoultryXNet) and a journal article in Springer Nature's <em>Agricultural Products Processing and Storage</em>.</span></li>
                 </ul>
+                <div class="news-more"><button type="button" class="link" id="news-more"></button></div>
               </div>
             </div>
           </div>
@@ -284,21 +326,18 @@
             <p class="sec-lead">Erasmus Mundus IPCVAI across three countries, built on a B.Sc. in Computer Science and Engineering. 30 ECTS per semester.</p>
           </div>
 
-          <ol class="timeline">
-            <li class="tl-item is-next" data-reveal>
-              <span class="tl-marker" aria-hidden="true">→</span>
-              <div class="card tl-body">
-                <div class="tl-meta">
-                  <span class="badge badge-warm">Incoming</span>
-                  <span class="tl-date">Feb – Jul 2027</span>
-                  <span class="country" title="France">FR</span>
-                </div>
-                <h3>Master’s thesis at Institut Pascal</h3>
-                <p class="tl-org">IPCVAI · Semester 4 · Le Puy-en-Velay, France</p>
-                <p>I’ll study how to reconstruct small blood vessels in the liver from clinical CT scans, using paired high-resolution micro-CT images as a reference.</p>
-              </div>
-            </li>
+          <div class="card route" data-route data-reveal>
+            <svg class="route-map" role="img" aria-label="Map of my route from Sylhet to Budapest, Madrid, Bordeaux and Le Puy-en-Velay" viewBox="-14 30 960 340"></svg>
+            <ol class="route-stops">
+              <li data-name="Sylhet" data-lon="91.87" data-lat="24.9"><span class="when">2018 – 2025</span><b>Sylhet</b>B.Sc., then research and teaching</li>
+              <li data-name="Budapest" data-lon="19.04" data-lat="47.5"><span class="when">Sep 2025 – Jan 2026</span><b>Budapest</b>Semester 1, Pázmány Péter Catholic University</li>
+              <li data-name="Madrid" data-lon="-3.7" data-lat="40.42"><span class="when">Feb – Jun 2026</span><b>Madrid</b>Semester 2, Universidad Autónoma de Madrid</li>
+              <li data-name="Bordeaux" data-lon="-0.58" data-lat="44.84"><span class="when">Sep 2026 – now</span><b>Bordeaux</b>Semester 3, Université de Bordeaux</li>
+              <li data-name="Le Puy-en-Velay" data-lon="3.88" data-lat="45.04"><span class="when">Feb – Jul 2027</span><b>Le Puy-en-Velay</b>Master’s thesis at <a class="link" href="#institut-pascal">Institut Pascal</a></li>
+            </ol>
+          </div>
 
+          <ol class="timeline">
             <li class="tl-item is-current" data-reveal>
               <span class="tl-marker" aria-hidden="true">1</span>
               <div class="card tl-body">
@@ -531,7 +570,7 @@
                 </div>
                 <h3>Research Intern · Institut Pascal</h3>
                 <p class="tl-org">Image Guided Therapy team · Le Puy-en-Velay, France</p>
-                <p>Starting on 1 February 2027, I’ll work with Prof. Antoine Vacavant on reconstructing the fine branches of liver vessels that are difficult to see in clinical CT scans.</p>
+                <p>Starting on 1 February 2027, I’ll work with Prof. Antoine Vacavant on reconstructing the fine branches of liver vessels that are difficult to see in clinical CT scans, using paired high-resolution micro-CT images as a reference. This will be my master’s thesis.</p>
               </div>
             </li>
 
@@ -592,24 +631,6 @@
               </div>
             </li>
           </ol>
-
-          <div class="teach-grid">
-            <article class="card teach-card" data-reveal>
-              <span class="label">01 · Mentoring</span>
-              <h4>Thesis guidance</h4>
-              <p>Supported thesis students with research direction, experiments, and presentation of results.</p>
-            </article>
-            <article class="card teach-card" data-reveal style="--reveal-delay: 0.06s">
-              <span class="label">02 · Communication</span>
-              <h4>Teachable steps</h4>
-              <p>Turned complex computing topics into teachable steps for undergraduate learners.</p>
-            </article>
-            <article class="card teach-card" data-reveal style="--reveal-delay: 0.12s">
-              <span class="label">03 · Research practice</span>
-              <h4>End to end</h4>
-              <p>Worked across model design, literature review, evaluation, and academic writing.</p>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -621,7 +642,7 @@
               <p class="sec-kicker"><span class="num">§ 06</span> Projects</p>
               <h2 class="sec-title" id="projects-title">Things I have <em>built</em></h2>
             </div>
-            <p class="sec-lead">Research and software projects in computer vision, satellite imagery, medical imaging and interactive 3D environments. Open a card for the methods and results.</p>
+            <p class="sec-lead">More research and software projects, from 3D reconstruction to VR. Open a card for the methods and results.</p>
           </div>
 
           <div class="project-grid" id="project-grid"></div>
@@ -665,7 +686,7 @@
                 <span class="label">Software</span>
                 <h3>Software, testing &amp; research communication</h3>
                 <p>Git, pytest, FastAPI and Docker for research software. Godot, GDScript and OpenXR for games and VR studies.</p>
-                <div class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/cplusplus.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />C/C++</span><span class="chip"><img class="chip-ico" src="assets/skills/java.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Java</span><span class="chip"><img class="chip-ico" src="assets/skills/typescript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />JavaScript/TypeScript</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-db"/></svg>SQL</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/mysql.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />MySQL</span><span class="chip"><img class="chip-ico" src="assets/skills/sqlite.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SQLite</span><span class="chip"><img class="chip-ico" src="assets/skills/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Git</span><span class="chip"><img class="chip-ico" src="assets/skills/pytest.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />pytest</span><span class="chip"><img class="chip-ico" src="assets/skills/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Docker</span><span class="chip"><img class="chip-ico" src="assets/skills/fastapi.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />FastAPI</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/latex.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />LaTeX</span></div>
+                <div class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/cplusplus.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />C/C++</span><span class="chip"><img class="chip-ico" src="assets/skills/java.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Java</span><span class="chip"><img class="chip-ico" src="assets/skills/typescript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />JavaScript/TypeScript</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-db"/></svg>SQL</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/mysql.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />MySQL</span><span class="chip"><img class="chip-ico" src="assets/skills/sqlite.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SQLite</span><span class="chip"><img class="chip-ico" src="assets/skills/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Git</span><span class="chip"><img class="chip-ico" src="assets/skills/pytest.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />pytest</span><span class="chip"><img class="chip-ico" src="assets/skills/linux.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Linux</span><span class="chip"><img class="chip-ico" src="assets/skills/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Docker</span><span class="chip"><img class="chip-ico" src="assets/skills/fastapi.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />FastAPI</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/latex.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />LaTeX</span></div>
               </div>
             </article>
             <article class="card skill-card" data-reveal style="--reveal-delay: 0.06s">
@@ -674,18 +695,10 @@
                 <span class="label">Data</span>
                 <h3>Scientific Python &amp; visualization</h3>
                 <p>Exploratory analysis, dataset cleaning, notebook workflows, visual summaries, and publication-ready figures.</p>
-                <div class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/numpy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />NumPy</span><span class="chip"><img class="chip-ico" src="assets/skills/scipy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SciPy</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/pandas.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Pandas</span><span class="chip"><img class="chip-ico" src="assets/skills/matplotlib.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Matplotlib</span><span class="chip"><img class="chip-ico" src="assets/skills/jupyter.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Jupyter</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-eda"/></svg>EDA</span></div>
+                <div class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/python.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Python</span><span class="chip"><img class="chip-ico" src="assets/skills/matlab.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />MATLAB</span><span class="chip"><img class="chip-ico" src="assets/skills/numpy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />NumPy</span><span class="chip"><img class="chip-ico" src="assets/skills/scipy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SciPy</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/pandas.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Pandas</span><span class="chip"><img class="chip-ico" src="assets/skills/matplotlib.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Matplotlib</span><span class="chip"><img class="chip-ico" src="assets/skills/jupyter.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Jupyter</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-eda"/></svg>EDA</span></div>
               </div>
             </article>
           </div>
-
-          <dl class="stack" data-reveal>
-            <div class="stack-row"><dt><span>01</span>Languages</dt><dd class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/python.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Python</span><span class="chip"><img class="chip-ico" src="assets/skills/c.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />C</span><span class="chip"><img class="chip-ico" src="assets/skills/cplusplus.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />C++</span><span class="chip"><img class="chip-ico" src="assets/skills/matlab.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />MATLAB</span><span class="chip"><img class="chip-ico" src="assets/skills/java.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Java</span><span class="chip"><img class="chip-ico" src="assets/skills/javascript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />JavaScript</span><span class="chip"><img class="chip-ico" src="assets/skills/typescript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />TypeScript</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-db"/></svg>SQL</span></dd></div>
-            <div class="stack-row"><dt><span>02</span>Models &amp; XAI</dt><dd class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/pytorch.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />PyTorch</span><span class="chip"><img class="chip-ico" src="assets/skills/tensorflow.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />TensorFlow</span><span class="chip"><img class="chip-ico" src="assets/skills/scikitlearn.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Scikit-learn</span><span class="chip"><img class="chip-ico" src="assets/skills/huggingface.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Transformers</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-clip"/></svg>CLIP</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-text"/></svg>BERT</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-vit"/></svg>ViT</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-shap"/></svg>SHAP</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-lime"/></svg>LIME</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-attn"/></svg>Attention rollout</span></dd></div>
-            <div class="stack-row"><dt><span>03</span>Vision systems</dt><dd class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/opencv.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />OpenCV</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-bbox"/></svg>YOLO</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-cnn"/></svg>Classification</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-seg"/></svg>Segmentation</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-bbox"/></svg>Detection</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-cube"/></svg>3D vision</span></dd></div>
-            <div class="stack-row"><dt><span>04</span>Scientific computing</dt><dd class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/numpy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />NumPy</span><span class="chip"><img class="chip-ico" src="assets/skills/scipy.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SciPy</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/pandas.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Pandas</span><span class="chip"><img class="chip-ico" src="assets/skills/matplotlib.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Matplotlib</span><span class="chip"><img class="chip-ico" src="assets/skills/jupyter.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Jupyter</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-eda"/></svg>EDA</span><span class="chip"><svg class="chip-ico" aria-hidden="true"><use href="#g-eda"/></svg>Publication figures</span></dd></div>
-            <div class="stack-row"><dt><span>05</span>Research workflow</dt><dd class="chips"><span class="chip"><img class="chip-ico" src="assets/skills/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Git</span><span class="chip"><img class="chip-ico" src="assets/skills/linux.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Linux</span><span class="chip"><img class="chip-ico" src="assets/skills/windows11.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Windows</span><span class="chip"><img class="chip-ico" src="assets/skills/docker.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Docker</span><span class="chip"><img class="chip-ico" src="assets/skills/fastapi.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />FastAPI</span><span class="chip"><img class="chip-ico" src="assets/skills/pytest.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />pytest</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/mysql.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />MySQL</span><span class="chip"><img class="chip-ico" src="assets/skills/sqlite.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />SQLite</span><span class="chip"><img class="chip-ico is-dark" src="assets/skills/latex.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />LaTeX</span></dd></div>
-          </dl>
         </div>
       </section>
 

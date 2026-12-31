@@ -178,7 +178,7 @@ function renderPublications() {
 
   if (!visible.length) container.innerHTML = '<p class="pub-empty">No publications in this area yet.</p>';
   observeRevealElements(container.querySelectorAll("[data-reveal]"));
-  const extra = activePublicationFilter === "All" ? Array.from(container.querySelectorAll(".pub")).slice(6) : [];
+  const extra = activePublicationFilter === "All" ? Array.from(container.querySelectorAll(".pub")).slice(4) : [];
   setupShowMore(document.querySelector("#publications-more"), extra, `Show all ${publications.length} papers`);
 }
 
