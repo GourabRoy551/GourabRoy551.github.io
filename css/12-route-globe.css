@@ -1,0 +1,167 @@
+/* ═══════════════════════════════════════════════════════════
+   12 · STUDY ROUTE: 3D GLOBE AND STOPS
+   ═══════════════════════════════════════════════════════════ */
+
+.route {
+  margin-bottom: clamp(30px, 4vw, 52px);
+  overflow: hidden;
+}
+
+.route-stage {
+  position: relative;
+  height: clamp(300px, 40vw, 470px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--heat-low) 60%, var(--surface)), var(--surface-2) 70%);
+}
+
+[data-theme="dark"] .route-stage {
+  background: radial-gradient(ellipse at 50% 110%, #17403b, #081110 70%);
+}
+
+.route-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.route-stage.is-ready canvas { opacity: 1; }
+
+.route-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #f4fffb;
+  text-shadow: 0 0 4px #001615, 0 1px 3px #001615, 0 0 12px #001615;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.route-label.is-shown { opacity: 1; }
+
+.route-tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.route-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(6, 24, 23, 0.72);
+  color: #f0faf6;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background-color var(--t);
+}
+
+.route-tools button:hover { background: rgba(6, 24, 23, 0.94); }
+.route-tools button[hidden] { display: none; }
+.route-tools [data-route-pause] { padding: 0; }
+
+.route-tools [data-route-pause]::before {
+  content: "";
+  width: 9px;
+  height: 11px;
+  border-inline: 3px solid currentColor;
+}
+
+.route-tools .is-paused::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+}
+
+.route-credit {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #e6f4ef;
+  text-shadow: 0 0 4px #001615, 0 1px 3px #001615;
+}
+
+.route-stops {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.route-stops li {
+  position: relative;
+  padding: 18px 18px 20px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  transition: background-color var(--t);
+}
+
+.route-stops li + li { border-left: 1px solid var(--line); }
+.route-stops li:hover,
+.route-stops li.is-chosen { background: var(--accent-soft); }
+
+.route-stops li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease);
+}
+
+.route-stops li.is-reached::before { transform: none; }
+.route-stops li:last-child::before { background: var(--accent-2); }
+
+.route-stops .when {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.route-stops button {
+  display: block;
+  margin: 3px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink);
+}
+
+/* The whole card flies the camera to its city; links stay on top */
+.route-stops button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.route-stops .link { position: relative; z-index: 1; }
+
+@media (max-width: 720px) {
+  .route-credit { top: 12px; bottom: auto; }
+  .route-stops { grid-template-columns: minmax(0, 1fr); }
+  .route-stops li { padding: 13px 18px 13px 22px; }
+  .route-stops li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .route-stops li::before { inset: 0 auto 0 0; width: 3px; height: auto; transform: scaleY(0); transform-origin: top; }
+}
