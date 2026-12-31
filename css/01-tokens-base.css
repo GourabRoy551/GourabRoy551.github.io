@@ -14,14 +14,14 @@
   --surface-2: #f1ebdf;
   --ink: #1b2321;
   --ink-2: #47524e;
-  --ink-3: #6f7873;
+  --ink-3: #59625d;
   --line: rgba(27, 35, 33, 0.13);
   --line-strong: rgba(27, 35, 33, 0.26);
 
   --accent: #1d6a5b;
   --accent-ink: #165547;
   --accent-soft: rgba(29, 106, 91, 0.1);
-  --accent-2: #a95a24;
+  --accent-2: #964b1a;
   --accent-2-soft: rgba(169, 90, 36, 0.11);
 
   --nav-bg: rgba(244, 239, 228, 0.88);
@@ -75,7 +75,7 @@
 
   --max: 1160px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section-y: clamp(72px, 10vw, 128px);
+  --section-y: clamp(52px, 6.4vw, 88px);
   --nav-h: 68px;
 
   --r-s: 6px;
@@ -112,6 +112,12 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 16px);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  /* The top progress bar shows position; the page still scrolls normally. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {

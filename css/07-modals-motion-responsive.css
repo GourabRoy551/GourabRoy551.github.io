@@ -439,18 +439,25 @@ body.modal-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-card.is-featured,
-  .project-card.is-wide {
-    flex-direction: column;
+  .project-card,
+  .project-card.is-featured {
+    grid-column: auto;
   }
 
-  .project-card.is-featured .project-art,
-  .project-card.is-wide .project-art {
-    flex: none;
-    aspect-ratio: 16 / 8;
-    min-height: 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .project-card.is-featured .project-art {
+    aspect-ratio: 1.36;
+  }
+
+  .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .project-card:last-child:nth-child(odd) .project-art {
+    flex: 0 0 48%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
   }
 
   .writing-grid,
@@ -503,26 +510,29 @@ body.modal-open {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-card.is-featured,
-  .project-card.is-wide {
-    grid-column: auto;
+  .project-card:last-child:nth-child(odd) {
+    flex-direction: column;
   }
 
-  .pub {
+  .project-card:last-child:nth-child(odd) .project-art {
+    flex: none;
+    aspect-ratio: 1.36;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pub-illustrated {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
   }
 
-  .pub-side {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    order: -1;
-    text-align: left;
+  .pub-art {
+    width: 100%;
+    aspect-ratio: 1.58;
+    max-height: 285px;
   }
 
-  .pub-year {
-    display: none;
+  .paper-figure {
+    aspect-ratio: 1.42;
   }
 
   .stack-row,
@@ -604,6 +614,20 @@ body.modal-open {
 }
 
 @media (max-width: 460px) {
+  #paper-modal .modal-foot {
+    padding: 12px 10px;
+  }
+
+  #paper-modal .modal-foot .btn {
+    padding-inline: 9px;
+    font-size: .79rem;
+  }
+
+  #paper-modal [data-paper-source] {
+    font-size: 0.75rem;
+    letter-spacing: .02em;
+  }
+
   .hero-actions .btn {
     flex: 1 1 100%;
   }
@@ -623,5 +647,46 @@ body.modal-open {
 
   .method-steps li:not(:last-child)::after {
     margin: 0 8px;
+  }
+}
+
+/* Comfortable tap areas for small text links */
+.hero-links a,
+.pub-actions a,
+.pub-actions button,
+.footer-links a,
+.project-open,
+.back-to-top,
+details.more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.project-open {
+  gap: 0.5em;
+}
+
+/* "Show all" below long lists */
+.show-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.show-more[hidden],
+.pub[hidden],
+.project-card[hidden] {
+  display: none;
+}
+
+/* The network drawing sits behind the text on small screens, so keep it faint */
+@media (max-width: 960px) {
+  #neural-canvas {
+    opacity: 0.22;
+  }
+
+  .pub-art {
+    aspect-ratio: 1.9;
   }
 }

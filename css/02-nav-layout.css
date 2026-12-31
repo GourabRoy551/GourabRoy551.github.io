@@ -51,30 +51,61 @@
   letter-spacing: -0.01em;
 }
 
-/* Logo: a "G" drawn as a small network whose centre node is the salient one */
+/* Logo: a "G" folded from one ribbon into a cube, with a copper arrow at its focus */
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: auto;
+  height: 40px;
+  aspect-ratio: 54 / 62;
   flex-shrink: 0;
   overflow: visible;
 }
 
-.brand-mark .mark-bg { fill: #1d6a5b; }
-.brand-mark .mark-edge { stroke: #f4efe4; opacity: 0.45; }
-.brand-mark .mark-g { stroke: #f4efe4; }
-.brand-mark .mark-node { fill: #f4efe4; }
-.brand-mark .mark-hot { fill: #e8964f; stroke: #f4efe4; }
+.fold { transform-box: fill-box; transform-origin: center; }
+.s1 { fill: #5fb59f; }
+.s2, .s6 { fill: #3f9482; }
+.s3, .s5 { fill: #1d6a5b; }
+.s4 { fill: #124a40; }
+.s7 { fill: #e08a45; }
 
-.brand-mark .mark-hot-glow {
-  fill: #f2b47a;
-  opacity: 0.35;
-  transform-origin: 33px 32px;
-  transition: opacity var(--t), transform var(--t);
+[data-theme="dark"] .s1 { fill: #a5e0d0; }
+[data-theme="dark"] .s2, [data-theme="dark"] .s6 { fill: #72c0ac; }
+[data-theme="dark"] .s3, [data-theme="dark"] .s5 { fill: #46998a; }
+[data-theme="dark"] .s4 { fill: #2f7567; }
+[data-theme="dark"] .s7 { fill: #f0a060; }
+
+/* On load the ribbon unfolds side by side and the arrow slides into focus.
+   Hover or keyboard focus sends a glint around the ribbon. */
+@media (prefers-reduced-motion: no-preference) {
+  .fold { animation: logo-fold 0.5s calc(var(--n) * 0.11s) cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .fold.s7 { animation: logo-arrow 0.6s 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .brand:is(:hover, :focus-visible) .fold { animation: logo-glint 0.6s calc(var(--n) * 0.07s) ease-in-out; }
+  .brand:is(:hover, :focus-visible) .fold.s7 { animation: logo-aim 0.8s 0.35s ease-in-out; }
 }
 
-.brand:hover .mark-hot-glow {
-  opacity: 0.6;
-  transform: scale(1.35);
+.s1 { --n: 0; }
+.s2 { --n: 1; }
+.s3 { --n: 2; }
+.s4 { --n: 3; }
+.s5 { --n: 4; }
+.s6 { --n: 5; }
+
+@keyframes logo-fold {
+  from { opacity: 0; transform: scale(0.2) rotate(-50deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes logo-arrow {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes logo-glint {
+  45% { filter: brightness(1.55); transform: scale(1.07); }
+}
+
+@keyframes logo-aim {
+  35% { transform: translateX(7px); }
+  70% { transform: translateX(-3px); }
 }
 
 .brand em {
@@ -184,7 +215,7 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23888' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
     no-repeat right 11px center;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-2);
   cursor: pointer;
@@ -308,7 +339,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   gap: 18px 56px;
   align-items: end;
-  margin-bottom: clamp(36px, 6vw, 60px);
+  margin-bottom: clamp(26px, 3.4vw, 44px);
 }
 
 .sec-kicker {
@@ -380,7 +411,7 @@
   border-radius: 999px;
   background: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--ink-2);
   white-space: nowrap;
@@ -418,7 +449,7 @@ svg.chip-ico {
   padding: 4px 11px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -462,7 +493,7 @@ svg.chip-ico {
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--ink-2);
@@ -470,7 +501,7 @@ svg.chip-ico {
 
 .label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -478,7 +509,7 @@ svg.chip-ico {
 
 .fig-caption {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--ink-3);
 }

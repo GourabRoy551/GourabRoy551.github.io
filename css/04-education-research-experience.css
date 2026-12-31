@@ -246,7 +246,7 @@
 .semester p {
   margin-top: 4px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
 }
 
@@ -255,7 +255,7 @@
 }
 
 .semester details.more > summary {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .semester .course-list {
@@ -415,7 +415,7 @@
   border-radius: 50%;
   background: var(--accent-soft);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent-ink);
 }
 

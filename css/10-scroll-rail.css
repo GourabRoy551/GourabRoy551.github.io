@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════════
+   10 · SCROLL RAIL & BACK TO TOP
+   A small network path with one node per section. The signal
+   moves forward as you scroll and back when you return to the top.
+   ═══════════════════════════════════════════════════════════ */
+
+.scroll-rail {
+  position: fixed;
+  top: calc(50% - 20px);
+  right: 22px;
+  z-index: 90;
+  width: 32px;
+  transform: translateY(-50%);
+}
+
+.scroll-rail svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rail-base,
+.rail-signal {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rail-base {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.rail-signal {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  transition: stroke var(--t);
+}
+
+.rail-tip {
+  fill: var(--accent-2);
+}
+
+.rail-halo {
+  fill: var(--accent-2);
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rail-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+
+.rail-node::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--ink-3);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform var(--t), background-color var(--t), border-color var(--t);
+}
+
+.rail-node.is-passed::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.rail-node:hover::before,
+.rail-node.is-current::before {
+  transform: scale(1.4);
+  border-color: var(--accent-2);
+  background: var(--bg);
+}
+
+.rail-node span {
+  position: absolute;
+  right: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity var(--t), transform var(--t);
+}
+
+.rail-node:hover span {
+  opacity: 1;
+  transform: none;
+}
+
+/* Round button with a progress ring */
+.to-top {
+  position: fixed;
+  right: 14px;
+  bottom: 22px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--accent-ink);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  transition: opacity var(--t), transform var(--t), color var(--t), background-color var(--t), visibility 0s linear 0.3s;
+}
+
+.to-top.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--t), transform var(--t), color var(--t), background-color var(--t), visibility 0s;
+}
+
+.to-top:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.to-top svg {
+  grid-area: 1 / 1;
+}
+
+.to-top-ring {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke-width: 2.5;
+  transform: rotate(-90deg);
+}
+
+.to-top-ring circle:first-child { stroke: var(--line); }
+.to-top-ring circle:last-child { stroke: var(--accent-2); stroke-linecap: round; }
+
+.to-top-arrow {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Returning to the top: the signal turns copper and the arrow takes off */
+.is-returning .rail-signal { stroke: var(--accent-2); }
+.is-returning .rail-node.is-passed::before { border-color: var(--accent-2); background: var(--accent-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail-halo { animation: rail-halo 2.2s ease-out infinite; }
+  .to-top:hover .to-top-arrow { animation: to-top-hop 0.7s ease-in-out; }
+  .is-returning .to-top-arrow { animation: to-top-launch 0.6s ease-in infinite; }
+}
+
+@keyframes rail-halo {
+  from { transform: scale(0.6); opacity: 0.45; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+@keyframes to-top-hop {
+  40% { transform: translateY(-5px); }
+  70% { transform: translateY(1px); }
+}
+
+@keyframes to-top-launch {
+  0% { transform: none; opacity: 1; }
+  50% { transform: translateY(-15px); opacity: 0; }
+  51% { transform: translateY(15px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* The rail needs a free margin; smaller screens keep just the button */
+@media (max-width: 1239px), (max-height: 599px) {
+  .scroll-rail { display: none; }
+}
+
+@media (max-width: 720px) {
+  .to-top { right: 12px; bottom: 14px; }
+}
+
+@media print {
+  .scroll-rail,
+  .to-top { display: none; }
+}

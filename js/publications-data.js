@@ -1,5 +1,6 @@
 var publications = [
   {
+    scene: "paper-covid",
     year: "2023",
     type: "Journal",
     domain: "Medical AI",
@@ -18,6 +19,7 @@ var publications = [
     link: "https://doi.org/10.1016/j.imu.2022.101156",
   },
   {
+    scene: "paper-ocr",
     year: "2025",
     type: "Journal",
     domain: "OCR",
@@ -35,6 +37,7 @@ var publications = [
     link: "https://ph.pollub.pl/index.php/jcsi/article/view/6785",
   },
   {
+    scene: "paper-fonts",
     year: "2025",
     type: "Journal",
     domain: "Document AI",
@@ -53,6 +56,7 @@ var publications = [
     link: "https://ph.pollub.pl/index.php/jcsi/article/view/7120",
   },
   {
+    scene: "paper-concrete",
     year: "2025",
     type: "Conference",
     domain: "Safety",
@@ -70,6 +74,7 @@ var publications = [
     link: "https://ieeexplore.ieee.org/document/11013991/",
   },
   {
+    scene: "paper-cracks",
     year: "2024",
     type: "Conference",
     domain: "Safety",
@@ -86,6 +91,7 @@ var publications = [
     link: "https://ieeexplore.ieee.org/document/11022574/",
   },
   {
+    scene: "paper-corpus",
     year: "2024",
     type: "Conference",
     domain: "NLP",
@@ -102,6 +108,7 @@ var publications = [
     link: "https://www.researchgate.net/profile/Md-Mehrab-Hossain-2/publication/392564595_Optimizing_Multilingual_Summarization_Advanced_Corpus_Creation_and_Filtering_Approach/links/6852635e7869fe75c55a1101/Optimizing-Multilingual-Summarization-Advanced-Corpus-Creation-and-Filtering-Approach.pdf",
   },
   {
+    scene: "paper-dates",
     year: "2025",
     type: "Conference",
     domain: "Agriculture",
@@ -119,11 +126,13 @@ var publications = [
     link: "https://www.researchgate.net/profile/Munshaibur-Rahman-Mahin/publication/404606572_DateFNet_From_Pixels_to_Plates-Attention_Based_Multi-Stream_CNN_for_Date_Fruit_Classification/links/6a0199d8e93d46191595be16/DateFNet-From-Pixels-to-Plates-Attention-Based-Multi-Stream-CNN-for-Date-Fruit-Classification.pdf",
   },
   {
+    scene: "paper-aircraft",
     year: "2025",
     type: "Conference",
     domain: "Safety",
     title:
       "Deep Learning-Based Detection of Aircraft Cracks and Dents Using YOLOv11 and YOLOv12 for Aviation Safety in Bangladesh",
+    authors: "M. O. Goni, N. Nahid, N. Das, M. M. Hossain, G. Roy, and M. A. N. Mojumder",
     venue: "ICCIT 2025, IEEE",
     citations: 0,
     summary:
@@ -135,6 +144,7 @@ var publications = [
     link: "https://www.researchgate.net/publication/398123868_Deep_Learning-Based_Detection_of_Aircraft_Cracks_and_Dents_Using_YOLOv11_and_YOLOv12_for_Aviation_Safety_in_Bangladesh",
   },
   {
+    scene: "paper-rice",
     year: "2026",
     type: "Journal",
     domain: "Agriculture",
@@ -151,6 +161,7 @@ var publications = [
     link: "https://doi.org/10.1007/s44462-026-00061-9",
   },
   {
+    scene: "paper-plant",
     year: "2026",
     type: "Conference",
     domain: "Agriculture",
@@ -167,6 +178,7 @@ var publications = [
     link: "https://doi.org/10.1109/QPAIN69676.2026.11545914",
   },
   {
+    scene: "paper-maize",
     year: "2026",
     type: "Conference",
     domain: "Agriculture",
@@ -182,6 +194,7 @@ var publications = [
     link: "https://doi.org/10.1109/QPAIN69676.2026.11546210",
   },
   {
+    scene: "paper-poultry",
     year: "2026",
     type: "Conference",
     domain: "Agriculture",

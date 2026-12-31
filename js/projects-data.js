@@ -98,6 +98,76 @@ var projectFigures = (() => {
   }
 
   return {
+    "sentinel2": {
+      note: "method outline",
+      svg: methodIndex({
+        heading: "SENTINEL-2 · CHANGE DETECTION",
+        steps: [
+          ["Match events","317 events"],
+          ["Pair scenes","before / after"],
+          ["Extract tiles","256 × 256"],
+          ["Label changes","two sources"],
+          ["Split dataset","by event"],
+        ],
+        result: "3,850 image pairs · 10 m per pixel",
+      }),
+    },
+    "wiener-hunt": {
+      note: "method outline",
+      svg: methodIndex({
+        heading: "WIENER–HUNT · RESTORATION",
+        steps: [
+          ["Model blur","Fourier domain"],
+          ["Regularize","gradient"],
+          ["Sample","Gibbs"],
+          ["Change prior","Laplacian"],
+          ["Evaluate","relative error"],
+        ],
+        result: "Two images · two regularization priors",
+      }),
+    },
+    "openrad": {
+      note: "method outline",
+      svg: methodIndex({
+        heading: "OPENRAD · LOCAL INFERENCE",
+        steps: [
+          ["Open X-ray","DICOM / PNG / JPEG"],
+          ["Score chest","DenseNet-121"],
+          ["Localize","wrist fractures"],
+          ["Segment","MedSAM"],
+          ["Review","heatmaps / masks"],
+        ],
+        result: "Three models · in-browser inference",
+      }),
+    },
+    "proxypile": {
+      note: "method outline",
+      svg: methodIndex({
+        heading: "PROXYPILE · VR KITCHEN",
+        steps: [
+          ["Select ingredient","point and grab"],
+          ["Use copy","pour into pot"],
+          ["Compare","keep / discard"],
+          ["Repeat","60 dishes"],
+          ["Measure","time and grabs"],
+        ],
+        result: "15 people · 690 cooking steps",
+      }),
+    },
+    "island-game": {
+      note: "method outline",
+      svg: methodIndex({
+        heading: "THE FIFTH FLAME · CHAPTER 1",
+        steps: [
+          ["Land","shipwreck"],
+          ["Explore","Lastlight"],
+          ["Fight","old farm"],
+          ["Light beacon","hilltop"],
+          ["Unlock travel","glider"],
+        ],
+        result: "Godot 4.8 · Terrain3D · Windows",
+      }),
+    },
     "bert-clip": {
       note: "reported results",
       svg: bars({
@@ -113,7 +183,7 @@ var projectFigures = (() => {
     siteguard: {
       note: "reported results",
       svg: lollipops({
-        heading: "YOLO26n · HELD-OUT TEST SET",
+        heading: "YOLO26n · INITIAL BENCHMARK",
         sub: "five PPE classes, worker-to-PPE matching",
         min: 0.7,
         max: 1,
@@ -184,9 +254,258 @@ var projectFigures = (() => {
 
 var projects = [
   {
-    id: "bert-clip",
+    id: "siteguard",
+    status: { text: "In development", kind: "live" },
+    context: "Team project · Bordeaux · Sep 2026 – Present",
+    title: "SiteGuard AI: Construction Safety",
+    summary:
+      "I lead the machine learning work on a system that tracks workers, checks protective equipment against site rules and records incidents for review.",
+    metric: { value: "5", label: "person and equipment classes" },
+    tags: ["YOLO26s", "ByteTrack", "PyTorch", "OpenCV", "FastAPI", "Docker"],
+    metrics: [
+      ["5", "detection classes"],
+      ["0.878", "initial YOLO26n mAP50"],
+    ],
+    facts: [
+      ["Role", "Machine learning lead on a team project"],
+      ["Classes", "Person, helmet, vest, no helmet and no vest"],
+      ["Current detector", "YOLO26s, PPE v3"],
+      ["Tracking", "ByteTrack with camera motion compensation"],
+    ],
+    problem:
+      "The rules for a worker depend on where they are on site. A camera pan can also make a stationary worker appear to move across a zone boundary.",
+    approach: [
+      "Compared YOLO26n, YOLO26s and YOLOv8n on the five detection classes.",
+      "Associated protective equipment with individual workers and tracked worker IDs across frames.",
+      "Mapped workers into the reference camera view and checked their positions against safety zones.",
+      "Recorded sustained violations with supporting evidence for review in the dashboard.",
+    ],
+    results: [
+      "The initial YOLO26n detector achieved 0.906 precision, 0.835 recall and 0.878 mAP50 on its held-out test set.",
+      "The integrated pipeline now uses YOLO26s. The chart shows the earlier detector benchmark. End-to-end performance is still under evaluation.",
+    ],
+    links: [],
+  },
+  {
+    id: "openrad",
+    status: {"text":"Research tool","kind":"done"},
+    context: "Medical imaging · Dec 2026",
+    title: "OpenRad",
+    summary: "A browser-based viewer for chest and wrist X-rays. All three models run on the user’s device, so the images stay local.",
+    metric: {"value":"14","label":"chest findings with heatmaps"},
+    tags: ["ONNX Runtime Web","DenseNet-121","MedSAM","DICOM"],
+    metrics: [
+      [
+        "3",
+        "models"
+      ],
+      [
+        "14",
+        "chest findings"
+      ],
+      [
+        "0",
+        "image uploads"
+      ]
+    ],
+    facts: [
+      [
+        "Purpose",
+        "Research and education only. Unsuitable for clinical diagnosis or treatment decisions."
+      ],
+      [
+        "Inputs",
+        "PNG, JPEG and uncompressed DICOM images"
+      ],
+      [
+        "Privacy",
+        "Inference runs in the browser on the user’s device."
+      ]
+    ],
+    problem: "I wanted to explore X-ray models interactively without sending the images to a remote inference service.",
+    approach: [
+      "Run a DenseNet-121 model to score 14 chest findings and display a heatmap for each score.",
+      "Draw boxes around possible fractures in paediatric wrist X-rays.",
+      "Use a user-drawn box to prompt MedSAM and measure the segmented area."
+    ],
+    results: [
+      "The viewer combines model output with zoom, contrast and inversion controls, plus a printable one-page report."
+    ],
+    links: [],
+  },
+  {
+    id: "island-game",
+    status: {"text":"Playable build","kind":"done"},
+    context: "Game development · Dec 2026",
+    title: "The Fifth Flame",
+    summary: "An open-world island adventure built in Godot. Players explore a harbour town, fight enemies and unlock a glider by lighting a beacon.",
+    metric: {"value":"3D","label":"island world built with Terrain3D"},
+    tags: ["Godot 4.8","GDScript","Terrain3D","Windows"],
+    metrics: [
+      [
+        "4",
+        "quality presets"
+      ],
+      [
+        "2",
+        "Windows launch modes"
+      ]
+    ],
+    facts: [
+      [
+        "Format",
+        "Single-player, third-person island adventure"
+      ],
+      [
+        "Engine",
+        "Godot 4.8 and Terrain3D 1.1"
+      ],
+      [
+        "Platform",
+        "Windows desktop"
+      ]
+    ],
+    problem: "I wanted players to find their way across the island through landmarks, character interactions and quests, while keeping progress between play sessions.",
+    approach: [
+      "Connected the shipwreck, harbour, farm and beacon through a sequence of encounters and objectives.",
+      "Built melee combat, gliding, campfire checkpoints and saved quest progress.",
+      "Packaged the game with normal and safe launch modes and adjustable graphics quality."
+    ],
+    results: [
+      "The first chapter is playable in a portable Windows build. Players can start a separate chapter save without disturbing their regular progress."
+    ],
+    links: [],
+  },
+  {
+    id: "proxypile",
     featured: true,
-    status: { text: "Ongoing research", kind: "live" },
+    status: {"text":"Study complete","kind":"done"},
+    context: "VR user study · 2026",
+    title: "ProxyPile",
+    summary: "In a VR kitchen, we tested whether keeping virtual copies of ingredients helps people cook faster or gets in their way.",
+    metric: {"value":"15","label":"participants in the pilot study"},
+    tags: ["Godot","OpenXR","Meta Quest","User studies"],
+    metrics: [
+      [
+        "15",
+        "participants"
+      ],
+      [
+        "60",
+        "dishes"
+      ],
+      [
+        "690",
+        "cooking steps"
+      ]
+    ],
+    facts: [
+      [
+        "Setting",
+        "Immersive interaction study at Université de Bordeaux"
+      ],
+      [
+        "Task",
+        "Prepare a sequence of dishes in a virtual kitchen."
+      ],
+      [
+        "Conditions",
+        "Copies that disappear after use versus copies that remain available."
+      ]
+    ],
+    problem: "Keeping a copy within reach can spare a trip across the room. When many copies remain, the workspace gets crowded.",
+    approach: [
+      "Built a VR kitchen in Godot and compared temporary and permanent copies.",
+      "Measured step times, repeat interactions and grabs unrelated to the next ingredient."
+    ],
+    results: [
+      "In this pilot, permanent copies took 28% more time per step. We counted 169 extra grabs with permanent copies and 26 with temporary copies.",
+      "Preferences were mixed. Seven participants preferred permanent copies, five preferred temporary copies and three had no preference."
+    ],
+    links: [
+      [
+        "Repository",
+        "https://github.com/muqsitamir/proxypile"
+      ],
+      [
+        "Study report (PDF)",
+        "https://github.com/muqsitamir/proxypile/blob/main/docs/ProxyPile_user_study.pdf"
+      ]
+    ],
+  },
+  {
+    id: "sentinel2",
+    featured: true,
+    status: {"text":"Dataset published","kind":"done"},
+    context: "Remote sensing · Dec 2026",
+    title: "Sentinel-2 Disaster Change 2026",
+    summary: "I built a Kaggle dataset of paired satellite images and change masks covering 317 wildfires, floods, storms and volcanic events.",
+    metric: {"value":"3,850","label":"before-and-after image pairs"},
+    tags: ["Python","Sentinel-2","GeoTIFF","STAC","Kaggle"],
+    metrics: [
+      [
+        "3,850",
+        "image pairs"
+      ],
+      [
+        "317",
+        "events"
+      ],
+      [
+        "10 m",
+        "pixel size"
+      ],
+      [
+        "11",
+        "channels per image"
+      ]
+    ],
+    facts: [
+      [
+        "Source",
+        "Sentinel-2 imagery and disaster event catalogues"
+      ],
+      [
+        "Coverage",
+        "2,260 wildfire, 1,505 flood, 70 storm and 15 volcano pairs"
+      ],
+      [
+        "Tile size",
+        "256 × 256 pixels, covering 2.56 × 2.56 km"
+      ],
+      [
+        "Labels",
+        "Changed, unchanged and ignored pixels"
+      ]
+    ],
+    problem: "A model can appear to generalize if it sees nearby crops of the same disaster during training and testing. I wanted to measure change detection on separate events.",
+    approach: [
+      "Matched disaster records to before-and-after Sentinel-2 scenes and extracted aligned image pairs.",
+      "Kept expert polygon labels separate from masks estimated from spectral changes. Each pair carries information about label source and quality.",
+      "Assigned the two images and all tiles from a given event to one split."
+    ],
+    results: [
+      "Published 2,695 training pairs, 577 validation pairs and 578 test pairs on Kaggle.",
+      "1,509 pairs use expert Copernicus EMS polygons. The remaining 2,341 have weaker labels derived from spectral indices."
+    ],
+    links: [
+      [
+        "Dataset on Kaggle",
+        "https://www.kaggle.com/datasets/gourabroy553/sentinel2-disaster-change-2026"
+      ],
+      [
+        "Build pipeline",
+        "https://github.com/GourabRoy551/sentinel2-disaster-change-2026"
+      ],
+      [
+        "Example notebook",
+        "https://www.kaggle.com/code/gourabroy553/sentinel-2-disaster-change-2026-first-look"
+      ]
+    ],
+  },
+  {
+    id: "bert-clip",
+    status: { text: "Text study", kind: "done" },
     context: "TRDP · Université de Bordeaux & UAM · 2026",
     title: "BERT vs CLIP with Whole-Word Partition SHAP",
     summary:
@@ -215,41 +534,65 @@ var projects = [
     results: [
       "BERT reached 0.936 macro-F1 versus 0.702 for zero-shot CLIP.",
       "Both models passed every additivity check.",
-      "Key finding: attention-sink tokens can hide the words that actually drive BERT and CLIP predictions.",
+      "The follow-up study compares SHAP and RFEM on text and image inputs using the same evaluation protocol.",
     ],
-    links: [["Related BERT SHAP repository", "https://github.com/GourabRoy551/bert_shap"]],
+    links: [],
   },
   {
-    id: "siteguard",
-    status: { text: "In development", kind: "live" },
-    context: "Team project · Bordeaux · Sep 2026 – Present",
-    title: "SiteGuard AI: PPE Detection for Construction Safety",
-    summary:
-      "Five-class PPE detection with worker-to-PPE matching, comparing YOLO26n/s and YOLOv8n, served through FastAPI and Docker.",
-    metric: { value: "0.878", label: "mAP50 on the held-out test set" },
-    tags: ["YOLO26n/s", "YOLOv8n", "PyTorch", "OpenCV", "FastAPI", "Docker", "pytest"],
+    id: "wiener-hunt",
+    status: {"text":"Code available","kind":"done"},
+    context: "Bordeaux · Dec 2026",
+    title: "Wiener–Hunt Image Deconvolution",
+    summary: "Our team compared regularized and Bayesian methods for recovering two images degraded by blur and noise.",
+    metric: {"value":"0.0170","label":"relative squared error on image 1"},
+    tags: ["MATLAB","Fourier analysis","Gibbs sampling","Image restoration"],
     metrics: [
-      ["0.878", "mAP50"],
-      ["0.906", "precision"],
-      ["0.835", "recall"],
-      ["27", "automated tests"],
+      [
+        "2",
+        "test images"
+      ],
+      [
+        "0.01701",
+        "error on image 1"
+      ],
+      [
+        "0.02862",
+        "error on image 2"
+      ]
     ],
     facts: [
-      ["Role", "Leading the machine-learning part of a team project"],
-      ["Classes", "Person, helmet, vest, no-helmet, no-vest"],
-      ["Models", "YOLO26n, YOLO26s, and YOLOv8n"],
-      ["Stack", "PyTorch, OpenCV, FastAPI, Docker, pytest"],
+      [
+        "Course",
+        "Image reconstruction, Université de Bordeaux"
+      ],
+      [
+        "Team",
+        "Olena Mikhailova, Narmeen Sabah Siddiqui, Gourab Roy and Ai Yamamoto"
+      ],
+      [
+        "Measure",
+        "Squared error relative to the energy of the reference image"
+      ]
     ],
-    problem:
-      "Construction sites need a reliable way to check whether each worker wears the required protective equipment. SiteGuard detects workers, helmets, and vests in images and video, then decides for each worker whether the required PPE is present.",
+    problem: "Direct inversion amplifies noise where the blur removes high frequencies. How much regularization can we apply without losing image detail?",
     approach: [
-      "Trained and compared YOLO26n/s and YOLOv8n detectors for the five classes.",
-      "Worker-to-PPE association turns per-object detections into per-worker compliance.",
-      "Packaged local inference with image and video runners, structured JSON outputs, model checksums, and a model card, served through FastAPI and Docker.",
-      "Covered the package with 27 automated pytest tests.",
+      "Implemented penalized least squares in the Fourier domain and compared the reconstructions against reference images.",
+      "Used Gibbs sampling to estimate unknown parameters and compared gradient and Laplacian priors."
     ],
-    results: ["The YOLO26n model reached 0.906 precision, 0.835 recall, and 0.878 mAP50 on the held-out test set."],
-    links: [["AI package on GitHub", "https://github.com/zunaaaaayed/SiteGuard-AI/tree/AI-Model/AI"]],
+    results: [
+      "The Laplacian-prior posterior mean reduced relative squared error from 0.04315 to 0.01701 on the first image and from 0.06898 to 0.02862 on the second.",
+      "These are results on two course examples."
+    ],
+    links: [
+      [
+        "Repository",
+        "https://github.com/GourabRoy551/wiener-hunt-image-deconvolution"
+      ],
+      [
+        "Report (PDF)",
+        "https://github.com/GourabRoy551/wiener-hunt-image-deconvolution/blob/main/report/Wiener_Hunt_TP1_TP2_Report.pdf"
+      ]
+    ],
   },
   {
     id: "banglacaption",
@@ -280,7 +623,7 @@ var projects = [
       "Analysed model behaviour with token ablation, patch perturbation, and error analysis.",
     ],
     results: ["Image-to-text R@1 rose from 6.17 to 17.64.", "Text-to-image R@1 rose from 1.59 to 11.26."],
-    links: [],
+    links: [["Benchmark repository", "https://github.com/GourabRoy551/banglacaption40k-xai-retrieval-benchmark"]],
   },
   {
     id: "reconstruction",
@@ -333,7 +676,6 @@ var projects = [
   },
   {
     id: "data-analysis",
-    wide: true,
     status: { text: "Code available", kind: "done" },
     context: "Data analysis portfolio",
     title: "Exploratory Analysis and Visualization",

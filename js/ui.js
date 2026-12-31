@@ -298,3 +298,16 @@ function animateCounters() {
   });
   counters.forEach((counter) => observer.observe(counter));
 }
+
+// Keep long lists short until the reader asks for the rest.
+function setupShowMore(button, items, label) {
+  if (!button) return;
+  button.parentElement.hidden = !items.length;
+  button.textContent = label;
+  items.forEach((item) => (item.hidden = true));
+  button.onclick = () => {
+    items.forEach((item) => (item.hidden = false));
+    button.parentElement.hidden = true;
+    items[0]?.querySelector("a, button")?.focus({ preventScroll: true });
+  };
+}

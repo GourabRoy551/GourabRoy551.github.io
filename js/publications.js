@@ -1,5 +1,7 @@
 // Publication list (grouped like the CV), domain filters, and the citation modal.
 
+const paperPreviews = typeof projectScenes !== "undefined" ? projectScenes : null;
+
 function formatAuthors(authors) {
   if (!authors) return "";
   return authors.replace(/G\. Roy/g, "<strong>G. Roy</strong>");
@@ -83,7 +85,9 @@ function renderPublicationFilters() {
     button.setAttribute("aria-pressed", String(filter === activePublicationFilter));
     button.addEventListener("click", () => {
       activePublicationFilter = filter;
-      renderPublicationFilters();
+      container.querySelectorAll("button").forEach(option => {
+        option.setAttribute("aria-pressed", String(option === button));
+      });
       renderPublications();
     });
     container.appendChild(button);
@@ -97,8 +101,12 @@ function renderPublication(publication) {
   article.className = "pub";
   article.setAttribute("data-reveal", "");
   article.innerHTML = `
-    <span class="pub-year">${publication.year}</span>
     <div class="pub-main">
+      <div class="pub-meta">
+        <span class="pub-year">${publication.year}</span>
+        <span class="chip">${publication.domain}</span>
+        ${publication.citations ? `<span class="pub-cites">${publication.citations} citation${publication.citations > 1 ? "s" : ""}</span>` : ""}
+      </div>
       <h4 class="pub-title">
         <a href="${publication.link}" target="_blank" rel="noreferrer">${publication.title}</a>${
           publication.selected ? '<span class="pub-star" title="Selected publication">★</span>' : ""
@@ -112,11 +120,25 @@ function renderPublication(publication) {
         <button type="button" data-bib="${index}">BibTeX ↓</button>
       </div>
     </div>
-    <div class="pub-side">
-      <span class="chip">${publication.domain}</span>
-      ${publication.citations ? `<span class="pub-cites">${publication.citations} citation${publication.citations > 1 ? "s" : ""}</span>` : ""}
-    </div>
   `;
+  if (paperPreviews?.has(publication.scene)) {
+    const plate = document.createElement("div");
+    plate.className = "pub-art";
+    plate.innerHTML = `
+      <button type="button" class="pub-expand" aria-haspopup="dialog">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M9 2h5v5M14 2 9 7M7 14H2V9m0 5 5-5"/>
+        </svg>
+        View in 3D
+      </button>`;
+    const expand = plate.querySelector("button");
+    expand.setAttribute("aria-label", `View in 3D — ${publication.title}`);
+    expand.dataset.paperOpen = index;
+    if (paperPreviews.mount(plate, publication.scene)) {
+      article.prepend(plate);
+      article.classList.add("pub-illustrated");
+    }
+  }
   return article;
 }
 
@@ -135,6 +157,7 @@ function renderPublications() {
     summary.textContent = `${visible.length} shown · ${journals} journal · ${visible.length - journals} conference`;
   }
 
+  paperPreviews?.unmount(container);
   container.innerHTML = "";
 
   [
@@ -155,6 +178,8 @@ function renderPublications() {
 
   if (!visible.length) container.innerHTML = '<p class="pub-empty">No publications in this area yet.</p>';
   observeRevealElements(container.querySelectorAll("[data-reveal]"));
+  const extra = activePublicationFilter === "All" ? Array.from(container.querySelectorAll(".pub")).slice(6) : [];
+  setupShowMore(document.querySelector("#publications-more"), extra, `Show all ${publications.length} papers`);
 }
 
 function setupCitations() {
@@ -204,5 +229,55 @@ function setupCitations() {
     title.textContent = current.title;
     render();
     openModal(modal, citeButton);
+  });
+}
+
+// The preview uses the visible journal/conference order, including filters.
+function setupPaperPreviews() {
+  const list = document.querySelector("#publication-list");
+  const modal = document.querySelector("#paper-modal");
+  if (!list || !modal || !paperPreviews) return;
+
+  const body = modal.querySelector("[data-paper-body]");
+  const art = modal.querySelector(".paper-figure");
+  const position = modal.querySelector("[data-paper-position]");
+  const previous = modal.querySelector("[data-paper-prev]");
+  const next = modal.querySelector("[data-paper-next]");
+  let buttons = [];
+  let current = 0;
+
+  function show(index) {
+    current = (index + buttons.length) % buttons.length;
+    const paper = publications[Number(buttons[current].dataset.paperOpen)];
+    paperPreviews.unmount(art);
+    art.replaceChildren();
+    position.textContent = `3D illustration · ${current + 1} / ${buttons.length}`;
+    modal.querySelector("#paper-title").textContent = paper.title;
+    modal.querySelector("#paper-summary").textContent = paper.summary;
+    modal.querySelector("[data-paper-source]").href = paper.link;
+    previous.hidden = next.hidden = buttons.length < 2;
+    body.scrollTop = 0;
+    paperPreviews.mount(art, paper.scene);
+  }
+
+  list.addEventListener("click", event => {
+    const plate = event.target.closest(".pub-art");
+    if (!plate || event.target.closest(".scene-play")) return;
+    const trigger = plate.querySelector("[data-paper-open]");
+    buttons = Array.from(list.querySelectorAll("[data-paper-open]"));
+    openModal(modal, trigger);
+    show(buttons.indexOf(trigger));
+  });
+
+  previous.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
+  modal.addEventListener("keydown", event => {
+    if (buttons.length < 2) return;
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+  modal.addEventListener("modal:close", () => {
+    paperPreviews.unmount(art);
+    buttons = [];
   });
 }

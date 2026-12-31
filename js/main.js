@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPublicationFilters();
   renderPublications();
   setupCitations();
+  setupPaperPreviews();
   renderProjects();
   setupProjectModal();
   observeRevealElements();

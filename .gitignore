@@ -21,3 +21,9 @@ Thumbs.db
 desktop.ini
 *.swp
 __pycache__/
+
+# Original portrait source (site uses Photo.webp)
+Photo.png
+
+# Separate local preview checkout
+/GitHub-Pages-local/

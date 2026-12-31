@@ -4,7 +4,7 @@
 
 .hero {
   position: relative;
-  padding: clamp(40px, 7vw, 96px) 0 clamp(64px, 8vw, 104px);
+  padding: clamp(32px, 5.4vw, 76px) 0 clamp(20px, 2.5vw, 32px);
 }
 
 .hero-grid {
@@ -105,7 +105,7 @@
 
 .hero-links a::after {
   content: "↗";
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 /* Portrait plate */
@@ -169,9 +169,9 @@
   padding: 1px 6px;
   border-radius: 2px;
   background: var(--accent-2);
-  color: #fff;
+  color: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -335,7 +335,7 @@
 
 .news-list time {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   padding-top: 3px;
   color: var(--ink-3);
   white-space: nowrap;

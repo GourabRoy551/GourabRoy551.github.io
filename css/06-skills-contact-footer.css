@@ -62,7 +62,7 @@
 .stack-row dt span {
   margin-right: 10px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-style: normal;
   color: var(--accent);
 }
@@ -190,11 +190,15 @@
   align-items: start;
 }
 
+.contact-grid > div {
+  container-type: inline-size;
+}
+
 .contact-mail {
   display: block;
   margin-top: 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 4.4vw, 2.7rem);
+  font-size: clamp(1.125rem, 7.1cqi, 2.45rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -242,8 +246,10 @@
   border-color: var(--ink);
 }
 
-.availability .label {
-  color: var(--accent);
+.availability .label,
+.availability .link,
+.availability li::before {
+  color: #a6dfcf;
 }
 
 [data-theme="dark"] .availability {
@@ -268,7 +274,6 @@
 
 .availability li::before {
   content: "→ ";
-  color: var(--accent);
 }
 
 .profile-links {

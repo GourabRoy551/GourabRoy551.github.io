@@ -41,7 +41,7 @@
 .filters button .count {
   margin-left: 6px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   opacity: 0.6;
 }
 
@@ -69,32 +69,121 @@
 
 .pub-group-title span {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-style: normal;
   color: var(--ink-3);
 }
 
 .pub {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
-  gap: 8px 28px;
-  padding: 24px 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 18px clamp(22px, 3vw, 36px);
+  padding: 26px 0;
   border-bottom: 1px solid var(--line);
-  transition: background-color var(--t);
 }
 
-.pub:hover {
-  background: linear-gradient(90deg, transparent, var(--accent-soft) 50%, transparent);
+.pub-illustrated {
+  grid-template-columns: clamp(212px, 24vw, 268px) minmax(0, 1fr);
+}
+
+.pub-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 10px;
 }
 
 .pub-year {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.18rem;
   font-style: italic;
-  font-weight: 300;
-  line-height: 1.1;
-  color: var(--ink-3);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink-2);
 }
+
+.pub-art, .paper-figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.pub-art {
+  aspect-ratio: 1.37;
+  cursor: pointer;
+  transition: border-color var(--t);
+}
+
+.pub-art:hover, .pub-art:focus-within {
+  border-color: var(--line-strong);
+}
+
+.pub-expand {
+  position: absolute;
+  bottom: 1px;
+  left: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  height: 36px;
+  color: var(--accent-ink);
+  font: 0.75rem var(--font-mono);
+  border-radius: var(--r-s);
+}
+
+.pub-expand:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-art .scene-canvas {
+  top: 5px;
+  height: calc(100% - 41px);
+}
+
+#paper-modal .modal-panel {
+  width: min(100%, 748px);
+}
+
+.paper-figure {
+  aspect-ratio: 1.86;
+  max-height: 46vh;
+  width: 100%;
+  margin-bottom: 22px;
+  background: var(--surface-2);
+}
+
+.paper-figure .scene-canvas {
+  height: 100%;
+}
+
+#paper-title {
+  font-size: clamp(1.3rem, 3vw, 1.72rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+#paper-summary {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+
+#paper-modal .modal-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+}
+
+#paper-modal [data-paper-prev] { justify-self: start; }
+#paper-modal [data-paper-next] { justify-self: end; }
+#paper-modal [data-paper-source] { grid-column: 2; }
+#paper-modal [hidden] { display: none; }
 
 .pub-title {
   font-family: var(--font-display);
@@ -160,17 +249,9 @@
   color: var(--accent-2);
 }
 
-.pub-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  text-align: right;
-}
-
 .pub-cites {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
 }
 
@@ -189,11 +270,12 @@
 /* ── Project grid ── */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
 }
 
 .project-card {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -204,46 +286,103 @@
   transform: translateY(-6px);
 }
 
-.project-card.is-featured,
-.project-card.is-wide {
-  grid-column: span 2;
-  flex-direction: row;
+.project-card.is-featured {
+  grid-column: span 3;
 }
 
 .project-art {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1.36;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: var(--surface-2);
 }
 
-.project-card.is-featured .project-art,
-.project-card.is-wide .project-art {
-  flex: 0 0 48%;
-  aspect-ratio: auto;
-  min-height: 100%;
-  border-bottom: 0;
-  border-right: 1px solid var(--line);
+.project-card.is-featured .project-art {
+  aspect-ratio: 1.72;
 }
 
-.project-art svg {
+.project-art svg,
+.scene-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
-  transition: transform var(--t-slow);
+  height: calc(100% - 33px);
 }
 
-.project-card:hover .project-art svg {
-  transform: scale(1.04);
+.scene-canvas {
+  display: block;
+  opacity: 0;
+}
+
+.case-art .scene-canvas {
+  height: 100%;
+}
+
+.has-scene > svg {
+  display: none;
+}
+
+.has-scene .scene-canvas {
+  opacity: 1;
 }
 
 .project-art .fig-caption {
   position: absolute;
-  left: 12px;
-  bottom: 10px;
-  z-index: 1;
+  left: 16px;
+  right: 46px;
+  bottom: 11px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.scene-play {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: background var(--t), color var(--t);
+}
+
+.scene-play:hover, .scene-play:focus-visible {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.scene-play::before {
+  content: "";
+  width: 9px;
+  height: 11px;
+  border-inline: 3px solid currentColor;
+}
+
+.scene-play.is-paused::before {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  border-right: 0;
+}
+
+.case .case-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.figure-switch {
+  color: var(--accent-ink);
+  padding: 5px 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .project-body {
@@ -267,8 +406,10 @@
   font-size: 1.32rem;
 }
 
-.project-card.is-featured .project-body h3 {
-  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+@media (min-width: 961px) {
+  .project-card.is-featured .project-body h3 {
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  }
 }
 
 .project-body > p {
@@ -314,10 +455,6 @@
 }
 
 /* Project figures: plots of reported numbers and method indexes */
-.project-art svg {
-  height: calc(100% - 30px);
-}
-
 .project-art svg text,
 .case-art svg text {
   font-family: var(--font-mono);
@@ -343,16 +480,6 @@
 .fig-note { fill: var(--ink-3); font-size: 10px; }
 .fig-leader { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 1 4; stroke-linecap: round; }
 .fig-result { fill: var(--accent-2); font-size: 13px; font-weight: 500; }
-
-/* Closing card spans the full last row */
-.project-card.is-wide {
-  grid-column: 1 / -1;
-}
-
-.project-card.is-wide .project-art {
-  flex-basis: 40%;
-  min-height: 240px;
-}
 
 .project-metric b {
   white-space: nowrap;
