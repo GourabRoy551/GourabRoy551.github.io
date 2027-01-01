@@ -1,6 +1,5 @@
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem("portfolio-theme", theme);
 
   const isDark = theme === "dark";
   const toggle = document.querySelector("[data-theme-toggle]");
@@ -30,5 +29,6 @@ function setupThemeControls() {
   toggle.addEventListener("click", () => {
     const nextTheme = document.documentElement.dataset.theme === "dark" ? "bright" : "dark";
     setTheme(nextTheme);
+    localStorage.setItem("portfolio-theme-choice", nextTheme);
   });
 }

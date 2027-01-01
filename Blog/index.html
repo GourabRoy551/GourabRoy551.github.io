@@ -34,14 +34,14 @@
 
     <script>
       const requestedTheme = new URLSearchParams(window.location.search).get("theme");
-      const savedTheme = requestedTheme || localStorage.getItem("portfolio-theme");
+      const savedTheme = requestedTheme || localStorage.getItem("portfolio-theme-choice");
       if (savedTheme === "dark" || savedTheme === "bright") {
         document.documentElement.dataset.theme = savedTheme;
       }
     </script>
     <script src="../js/analytics.js" defer></script>
     <script src="../js/state.js" defer></script>
-    <script src="../js/theme.js" defer></script>
+    <script src="../js/theme.js?v=20270101" defer></script>
     <script src="../js/ui.js?v=20261231c" defer></script>
     <script src="../js/neural-canvas.js" defer></script>
     <script src="../js/blog-main.js" defer></script>
